@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Markdown + KaTeX rendering inside tutor bubbles */
+.stepwise-markdown {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #0f172a;
+  overflow-wrap: break-word;
+}
+.stepwise-markdown > *:first-child { margin-top: 0; }
+.stepwise-markdown > *:last-child { margin-bottom: 0; }
+.stepwise-markdown p { margin: 0.4rem 0; }
+.stepwise-markdown strong { font-weight: 600; color: #0f172a; }
+.stepwise-markdown ul,
+.stepwise-markdown ol { margin: 0.4rem 0; padding-left: 1.25rem; }
+.stepwise-markdown ul { list-style: disc; }
+.stepwise-markdown ol { list-style: decimal; }
+.stepwise-markdown li { margin: 0.2rem 0; }
+.stepwise-markdown code {
+  font-size: 0.85em;
+  background: #f1f5f9;
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+}
+.stepwise-markdown pre {
+  background: #f1f5f9;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  overflow-x: auto;
+}
+.stepwise-markdown .katex { font-size: 1.05em; }
+.stepwise-markdown .katex-display {
+  margin: 0.6rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
