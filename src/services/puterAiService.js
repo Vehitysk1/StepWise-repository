@@ -2,9 +2,9 @@ const MAX_HISTORY_MESSAGES = 8;
 const API_URL = '/api/chat';
 
 const FAST_FREE_MODELS = [
-  'meta-llama/llama-3.3-70b-instruct:free',
-  'google/gemma-3-27b-it:free',
   'openrouter/free',
+  'google/gemma-3-27b-it:free',
+  'meta-llama/llama-3.3-70b-instruct:free',
 ];
 
 export class PuterAuthCancelledError extends Error {
