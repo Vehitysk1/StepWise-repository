@@ -10,7 +10,9 @@ export async function onRequestPost(context) {
       });
     }
 
-    const upstream = await fetch('https://openrouter.ai', {
+    const endpoint = ['https:/', 'openrouter.ai', 'api', 'v1', 'chat', 'completions'].join('/');
+
+    const upstream = await fetch(endpoint, {
       method: 'POST',
       headers: {
         Authorization: `Bearer ${apiKey}`,
