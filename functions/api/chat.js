@@ -16,21 +16,19 @@ export async function onRequestPost(context) {
         Authorization: `Bearer ${apiKey}`,
         'Content-Type': 'application/json',
         'HTTP-Referer': context.request.headers.get('Origin') || 'https://pages.dev',
-        'X-Title': 'AI Study Helper',
+        'X-Title': 'StepWise Tutor',
       },
       body: JSON.stringify({
         model: body.model || 'openrouter/free',
         messages: body.messages,
-        stream: Boolean(body.stream),
         temperature: body.temperature ?? 0.4,
       }),
     });
 
-    return new Response(upstream.body, {
+    const data = await upstream.text();
+    return new Response(data, {
       status: upstream.status,
-      headers: {
-        'Content-Type': upstream.headers.get('Content-Type') || 'application/json',
-      },
+      headers: { 'Content-Type': 'application/json' },
     });
   } catch (err) {
     return new Response(JSON.stringify({ error: err.message }), {
