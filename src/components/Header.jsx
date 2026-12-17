@@ -17,7 +17,7 @@ export default function Header({ activeTab, onTabChange, onReset, canReset }) {
         <div className="mx-auto flex h-16 max-w-4xl items-center justify-between gap-2 px-3 sm:px-4">
           <div className="flex items-center gap-2.5">
             <img
-              src="/logo.png"
+              src="/logo.png.png"
               alt={siteConfig.appName}
               className="h-9 w-9 shrink-0 rounded-xl object-contain"
             />
