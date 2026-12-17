@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Logo } from '@/components/HowItWorksModal';
 import HowItWorksModal from '@/components/HowItWorksModal';
+import FeedbackBar from '@/components/FeedbackBar';
 import siteConfig from '@/config/siteConfig';
 
 const TABS = [
@@ -50,6 +51,7 @@ export default function Header({ activeTab, onTabChange, onReset, canReset }) {
             >
               How It Works
             </button>
+            <FeedbackBar />
             <button
               onClick={onReset}
               disabled={!canReset}
