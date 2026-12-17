@@ -99,7 +99,6 @@ export default function HomeworkHelper({ subject, gradeLevel, language, tutorSee
     bottomRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
   }, [messages, isTyping, authNotice, errorNotice]);
 
-  // An exam question was sent over: pre-fill and auto-send it.
   useEffect(() => {
     if (!tutorSeed) return;
     setText(tutorSeed);
@@ -159,8 +158,7 @@ export default function HomeworkHelper({ subject, gradeLevel, language, tutorSee
       setMessages((prev) => [...prev, { id: nextId(), role: 'assistant', content: reply }]);
     } catch (err) {
       if (err instanceof PuterAuthCancelledError) setAuthNotice(true);
-      `Error: ${err?.message || String(err)}`
-
+      else setErrorNotice(`Error: ${err?.message || String(err)}`);
     } finally {
       setIsTyping(false);
     }
