@@ -7,6 +7,12 @@ const FAST_FREE_MODELS = [
   'meta-llama/llama-3.3-70b-instruct:free',
 ];
 
+const VISION_FREE_MODELS = [
+  'google/gemma-3-27b-it:free',
+  'nvidia/nemotron-nano-12b-v2-vl:free',
+  'openrouter/free',
+];
+
 export class PuterAuthCancelledError extends Error {
   constructor() {
     super('PUTER_AUTH_CANCELLED');
@@ -45,10 +51,11 @@ export function parseJsonResponse(raw) {
   }
 }
 
-async function callAI(messages) {
+async function callAI(messages, hasImage = false) {
   let lastError = null;
+  const models = hasImage ? VISION_FREE_MODELS : FAST_FREE_MODELS;
 
-  for (const model of FAST_FREE_MODELS) {
+  for (const model of models) {
     try {
       const response = await fetch(API_URL, {
         method: 'POST',
@@ -79,15 +86,26 @@ async function callAI(messages) {
   throw lastError || new Error('All free models are temporarily busy. Try again in 10 seconds.');
 }
 
-export async function chatWithPuter({ systemPrompt, history }) {
+export async function chatWithPuter({ systemPrompt, history, image }) {
+  const trimmed = history.slice(-MAX_HISTORY_MESSAGES);
   const messages = [
     { role: 'system', content: systemPrompt },
-    ...history.slice(-MAX_HISTORY_MESSAGES).map((m) => ({
-      role: m.role === 'assistant' ? 'assistant' : 'user',
-      content: m.content,
-    })),
+    ...trimmed.map((m, idx) => {
+      const role = m.role === 'assistant' ? 'assistant' : 'user';
+      const isLastUser = idx === trimmed.length - 1 && role === 'user';
+      if (isLastUser && image) {
+        return {
+          role: 'user',
+          content: [
+            { type: 'text', text: m.content || 'Please read and help me solve the homework in this photo.' },
+            { type: 'image_url', image_url: { url: image } },
+          ],
+        };
+      }
+      return { role, content: m.content };
+    }),
   ];
-  return await callAI(messages);
+  return await callAI(messages, Boolean(image));
 }
 
 export async function chatJsonWithPuter({ systemPrompt, userPrompt }) {
