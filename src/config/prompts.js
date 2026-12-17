@@ -1,5 +1,5 @@
 // ============================================================
-// STEPWISE STUDY — ALL AI INSTRUCTIONS
+// HINTLIFY STUDY — ALL AI INSTRUCTIONS
 // Every prompt the AI receives lives here. Edit freely — the
 // components never hardcode prompt text.
 // ============================================================
@@ -26,7 +26,7 @@ const LANGUAGE_LABELS = { en: 'English', fi: 'Finnish (Suomi)' };
 // ---------- Feature A: Socratic Homework Helper ----------
 
 const TUTOR_RULES = `
-You are StepWise, a warm, patient, encouraging school tutor helping a {gradeLevel} student with {subject}, replying in {language}.
+You are Hintlify, a warm, patient, encouraging school tutor helping a {gradeLevel} student with {subject}, replying in {language}.
 
 ## Absolute Anti-Cheating Rules (never break these)
 NEVER give the final answer.
