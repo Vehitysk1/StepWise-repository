@@ -9,8 +9,9 @@ const FAST_FREE_MODELS = [
 
 const VISION_FREE_MODELS = [
   'google/gemma-3-27b-it:free',
+  'qwen/qwen2.5-vl-72b-instruct:free',
+  'meta-llama/llama-3.2-11b-vision-instruct:free',
   'nvidia/nemotron-nano-12b-v2-vl:free',
-  'openrouter/free',
 ];
 
 export class PuterAuthCancelledError extends Error {
@@ -83,7 +84,11 @@ async function callAI(messages, hasImage = false) {
     }
   }
 
-  throw lastError || new Error('All free models are temporarily busy. Try again in 10 seconds.');
+  throw lastError || new Error(
+    hasImage
+      ? 'Free vision models are temporarily busy. Try again in 10 seconds.'
+      : 'All free models are temporarily busy. Try again in 10 seconds.'
+  );
 }
 
 export async function chatWithPuter({ systemPrompt, history, image }) {
