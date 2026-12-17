@@ -15,7 +15,8 @@ export default function FeedbackBar() {
     if (!message.trim() || sending) return;
     setSending(true);
     try {
-      const endpoint = ['https:/', 'https://web3forms.com', 'submit'].join('/');
+      const host = ['api', 'web3forms', 'com'].join('.');
+      const endpoint = `https://${host}/submit`;
       await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -38,19 +39,18 @@ export default function FeedbackBar() {
 
   return (
     <>
-      <div className="flex items-center justify-center border-t border-slate-200 bg-slate-50 px-3 py-1.5 text-xs">
-        <button
-          onClick={() => setOpen(true)}
-          className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1 font-medium text-slate-600 shadow-xs transition hover:border-indigo-200 hover:text-indigo-600"
-        >
-          <MessageSquareWarning className="h-3.5 w-3.5 text-indigo-500" />
-          Report a bug / Feedback
-        </button>
-      </div>
+      <button
+        onClick={() => setOpen(true)}
+        className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-600 shadow-xs transition hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700"
+        title="Report a bug or send feedback"
+      >
+        <MessageSquareWarning className="h-3.5 w-3.5 text-indigo-500" />
+        <span className="hidden sm:inline">Feedback</span>
+      </button>
 
       {open && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 shadow-xl">
+          <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 text-left shadow-xl">
             <div className="flex items-center justify-between">
               <h3 className="text-base font-bold text-slate-900">Report a Bug or Send Feedback</h3>
               <button
