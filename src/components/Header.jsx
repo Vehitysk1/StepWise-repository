@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { Logo } from '@/components/HowItWorksModal';
 import HowItWorksModal from '@/components/HowItWorksModal';
 import FeedbackBar from '@/components/FeedbackBar';
 import siteConfig from '@/config/siteConfig';
@@ -17,7 +16,11 @@ export default function Header({ activeTab, onTabChange, onReset, canReset }) {
       <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-4xl items-center justify-between gap-2 px-3 sm:px-4">
           <div className="flex items-center gap-2.5">
-            <Logo />
+            <img
+              src="/logo.png"
+              alt={siteConfig.appName}
+              className="h-9 w-9 shrink-0 rounded-xl object-contain"
+            />
             <div className="hidden sm:block">
               <h1 className="text-lg font-bold tracking-tight text-slate-900">
                 {siteConfig.appName}
