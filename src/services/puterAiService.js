@@ -3,15 +3,16 @@ const API_URL = '/api/chat';
 
 const FAST_FREE_MODELS = [
   'openrouter/free',
-  'google/gemma-3-27b-it:free',
-  'meta-llama/llama-3.3-70b-instruct:free',
+  'google/gemma-4-26b-a4b-it:free',
+  'meta/muse-ember-1.1:free',
 ];
 
 const VISION_FREE_MODELS = [
-  'google/gemma-3-27b-it:free',
-  'qwen/qwen2.5-vl-72b-instruct:free',
-  'meta-llama/llama-3.2-11b-vision-instruct:free',
-  'nvidia/nemotron-nano-12b-v2-vl:free',
+  'google/gemma-4-31b-it:free',
+  'google/gemma-4-26b-a4b-it:free',
+  'nvidia/nemotron-3.5-super-vl:free',
+  'meta/muse-ember-1.1:free',
+  'openrouter/free',
 ];
 
 export class PuterAuthCancelledError extends Error {
