@@ -1,10 +1,11 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useState } from 'react';
 import {
   Calculator, FlaskConical, PenLine, Landmark, Globe, Code2, Sparkles,
 } from 'lucide-react';
 import Header from '@/components/Header';
 import HomeworkHelper from '@/components/HomeworkHelper';
 import ExamPractice from '@/components/ExamPractice';
+import FeedbackBar from '@/components/FeedbackBar';
 import siteConfig from '@/config/siteConfig';
 
 const subjectIcons = {
@@ -109,7 +110,6 @@ export default function App() {
     else setLanguage(value);
   };
 
-  // Exam → Homework Helper handoff with the exact missed question.
   const handlePracticeInHelper = useCallback(
     (question: ExamQuestion) => {
       setTutorSeed(
@@ -162,6 +162,8 @@ export default function App() {
           />
         )}
       </main>
+
+      <FeedbackBar />
 
       {showResetConfirm && (
         <div
