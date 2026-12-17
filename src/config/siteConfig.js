@@ -39,7 +39,7 @@ export const siteConfig = {
       { id: 'medium', label: 'Exam Standard', desc: 'Real exam-level questions' },
       { id: 'hard', label: 'Challenge', desc: 'Push yourself further' },
     ],
-    counts:,
+    counts: new Array(3, 5, 8),
     needHint: 'Need a Hint?',
     hideHint: 'Hide Hint',
     submit: 'Submit & Grade Exam',
