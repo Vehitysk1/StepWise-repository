@@ -1,12 +1,12 @@
 // ============================================================
-// STEPWISE STUDY — SITE CONFIGURATION
+// HINTLIFY STUDY — SITE CONFIGURATION
 // Edit the text below to customize the app without touching
 // any component logic.
 // ============================================================
 
 export const siteConfig = {
-  appName: 'StepWise Study',
-  shortName: 'StepWise',
+  appName: 'Hintlify Study',
+  shortName: 'Hintlify',
   tagline: 'A 100% free AI learning platform — homework help and practice exams, powered straight in your browser.',
   freeBadge: '100% Free • Hint-Only',
 
@@ -17,7 +17,7 @@ export const siteConfig = {
     subheadline: 'I won’t give away the answer—I’ll guide you step by step until you get it.',
     inputPlaceholder: 'Paste your homework question or type your attempt here...',
     typingLabel: 'Thinking of a helpful hint...',
-    footerNote: 'StepWise guides your thinking—always double-check your final work.',
+    footerNote: 'Hintlify guides your thinking—always double-check your final work.',
     charLimit: 1500,
   },
 
@@ -39,7 +39,7 @@ export const siteConfig = {
       { id: 'medium', label: 'Exam Standard', desc: 'Real exam-level questions' },
       { id: 'hard', label: 'Challenge', desc: 'Push yourself further' },
     ],
-    counts: [3, 5, 8],
+    counts:,
     needHint: 'Need a Hint?',
     hideHint: 'Hide Hint',
     submit: 'Submit & Grade Exam',
